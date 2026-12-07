@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Documentation | Denver/Boulder/Greeley CPI</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="Project navigation">
+      <a href="./index.html">Home</a>
+      <a href="./visualization.html">Visualization</a>
+      <a href="./documentation.html" aria-current="page">Documentation</a>
+      <a href="./demonstration.html">Demonstration</a>
+    </nav>
+  </header>
+
+  <main class="documentation">
+    <h1>Project Documentation</h1>
+
+    <section>
+      <h2>Research question</h2>
+      <p>
+        How did annual consumer price changes vary by category in
+        Denver/Boulder/Greeley from 2006 to 2011? Which categories moved
+        differently from the overall CPI in 2009?
+      </p>
+    </section>
+
+    <section>
+      <h2>Data and preparation</h2>
+      <p>
+        I used the Bureau of Labor Statistics CPI data available through
+        <a href="https://www.kaggle.com/datasets/bls/denver-cpi">Kaggle</a>.
+        I used D3 to load the CSV and JavaScript to keep annual CPI-U
+        observations for the historical Denver/Boulder/Greeley area.
+        The working data contains nine category series and the All items index (Total= 10).
+      </p>
+      <p>
+        For each series, I divided the current annual CPI average by the
+        previous year's average, subtracted one, and multiplied by 100.
+        I used the 2005 observations to calculate the first changes in 2006.
+        This produced 60 chart values across six years. I calculated each
+        change from the index values because some percentages supplied in the
+        CSV differ from the changes implied by those values.
+      </p>
+      <p>
+        This is my excel extract of the original CSV file.
+        <a href="./data/Extract.CPI_Denver.xlsx" download>
+          Download the Excel data extract
+        </a>
+      </p>
+    </section>
+
+    <section>
+      <h2>Design process</h2>
+      <p>
+        I first built a static ranking for 2009. Then I added year and category
+        dropdowns and connected the ranking to a line chart. After testing
+        that version in Chrome, I displayed all six years as text controls so
+        readers could see the available years at a glance. I removed the
+        category dropdown and made each chart row open its trend directly.
+        The full row is selectable, including when its bar has a value of zero.
+      </p>
+       <img src="./data/12_05.jpeg"
+             alt="Sketch Design">
+    </section>
+
+    <section>
+      <h2>Design rationale</h2>
+      <p>
+        I placed the ranked bar chart above the trend chart because the
+        ranking helps readers find a category before following it over time.
+        Bar length and position on a common percentage scale show the
+        magnitude and direction of each change. The zero line separates
+        increases from decreases, and the fixed scale keeps lengths
+        comparable when readers switch years. The bars animate into their new
+        positions to help readers follow a category as its rank changes.
+      </p>
+      <p>
+        In the trend chart, horizontal position shows year and vertical
+        position shows the annual percentage change. The solid line shows
+        the selected category, and the dashed line gives readers an All items
+        reference they can distinguish by pattern as well as color.
+      </p>
+    </section>
+
+    <section>
+      <h2>Findings</h2>
+
+      <figure>
+        <img src="./data/2009-category-ranking.png"
+             alt="2009 ranking showing recreation up 3.74%, All items down 0.67%, and fuels and utilities down 8.98%.">
+        <figcaption>
+          In 2009, the overall index fell 0.67%, while recreation rose 3.74%.
+          Fuels and utilities recorded the largest decline among the categories
+          shown, at 8.98%.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="./data/transportation-2010-trend.png"
+             alt="Transportation trend chart highlighting 2010, when transportation rose 8.74% and All items rose 1.87%.">
+        <figcaption>
+          Transportation went from a 6.82% decline in 2009 to an 8.74%
+          increase in 2010. The overall index also rose in 2010, by 1.87%.
+        </figcaption>
+      </figure>
+    </section>
+
+  </main>
+</body>
+</html>

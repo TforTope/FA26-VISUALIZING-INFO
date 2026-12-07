@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Visualization | Denver/Boulder/Greeley CPI</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="Project navigation">
+      <a href="./index.html">Home</a>
+      <a href="./visualization.html" aria-current="page">Visualization</a>
+      <a href="./documentation.html">Documentation</a>
+      <a href="./demonstration.html">Demonstration</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>How Consumer Prices Changed in Denver/Boulder/Greeley</h1>
+    <p id="status" role="status">Loading data…</p>
+
+    <div id="year-controls" role="group" aria-label="Year">
+      <span>Year</span>
+      <div id="year-options"></div>
+    </div>
+
+    <p class="chart-hint">Select a category row to see its trend.</p>
+
+    <div class="chart-layout">
+      <section id="bars" aria-label="Category comparison"></section>
+
+      <div class="trend-slot">
+        <aside id="trend-panel" class="trend-panel"
+               aria-label="Category trend" inert>
+          <button type="button" id="close-trend" class="trend-close">
+            Close
+          </button>
+          <section id="trend"></section>
+        </aside>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
